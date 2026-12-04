@@ -1,0 +1,571 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>For You</title>
+
+    <link rel="icon" href="hellokitty/hellokitty.jpg" type="image/jpeg">
+
+    <link href="https://fonts.googleapis.com/css?family=Indie+Flower" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css?family=Amatic+SC" rel="stylesheet">
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Indie Flower', cursive;
+            background: #f092be;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            overflow: hidden;
+        }
+
+        /* TITLE */
+
+        h4 {
+            font-size: 30px;
+            line-height: 1.2;
+            font-family: 'Amatic SC', cursive;
+            margin: 8px 0;
+        }
+
+        .color1 {
+            color: #ff6c47;
+        }
+
+        .color2 {
+            color: #16aadb;
+        }
+
+        /* BIRTHDAY CARD */
+
+        .card {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+
+            width: 300px;
+            height: 400px;
+
+            background: #e0e1dc;
+
+            transform-style: preserve-3d;
+
+            transform:
+                translate(-50%, -50%)
+                perspective(2000px);
+
+            box-shadow:
+                inset 400px 0 50px rgba(0, 0, 0, .5),
+                20px 0 60px rgba(0, 0, 0, .5);
+
+            transition: 2s;
+
+            cursor: pointer;
+        }
+
+        .card:hover,
+        .card.open {
+            transform:
+                translate(-50%, -50%)
+                perspective(2000px)
+                rotate(5deg)
+                scale(1.08);
+
+            box-shadow:
+                inset 20px 0 50px rgba(0, 0, 0, .5),
+                0 10px 100px rgba(0, 0, 0, .5);
+        }
+
+        /* CARD EDGE */
+
+        .card::before {
+            content: '';
+
+            position: absolute;
+            top: -5px;
+            left: 0;
+
+            width: 100%;
+            height: 5px;
+
+            background: #bac1ba;
+
+            transform-origin: bottom;
+            transform: skewX(-45deg);
+        }
+
+        .card::after {
+            content: '';
+
+            position: absolute;
+            top: 0;
+            right: -5px;
+
+            width: 5px;
+            height: 100%;
+
+            background: #92a29c;
+
+            transform-origin: left;
+            transform: skewY(-45deg);
+        }
+
+        /* COVER BOOK */
+
+        .imgBox {
+            position: absolute;
+            top: 0;
+            left: 0;
+
+            width: 100%;
+            height: 100%;
+
+            background: #e0e1dc;
+
+            transform-origin: left;
+            transition: .8s;
+
+            z-index: 2;
+        }
+
+        .imgBox img {
+            width: 100%;
+            height: 100%;
+
+            object-fit: cover;
+            display: block;
+        }
+
+        .bark {
+            position: absolute;
+
+            background: #e0e1dc;
+
+            width: 100%;
+            height: 100%;
+
+            opacity: 0;
+            transition: .7s;
+        }
+
+        .card:hover .imgBox,
+        .card.open .imgBox {
+            transform: rotateY(-135deg);
+        }
+
+        .card:hover .bark,
+        .card.open .bark {
+            opacity: 1;
+
+            box-shadow:
+                300px 200px 100px
+                rgba(0, 0, 0, .4) inset;
+        }
+
+        /* INSIDE BOOK */
+
+        .details {
+            position: absolute;
+            top: 0;
+            left: 0;
+
+            width: 100%;
+            height: 100%;
+
+            padding: 12px;
+
+            z-index: 1;
+
+            color: #013243;
+
+            display: flex;
+            flex-direction: column;
+
+            align-items: center;
+            justify-content: center;
+
+            text-align: center;
+        }
+
+        .details h4 {
+            text-align: center;
+        }
+
+        .details p {
+            font-size: 15px;
+            line-height: 1.3;
+
+            margin: 3px 0;
+
+            transform: rotate(-3deg);
+        }
+
+        .text-right {
+            text-align: right;
+            width: 100%;
+            margin-top: 10px !important;
+        }
+
+        /* HELLO KITTY RIBBON */
+
+        .ribbon-decoration {
+            position: absolute;
+
+            top: 8px;
+            right: 8px;
+
+            width: 75px;
+            height: 75px;
+
+            object-fit: contain;
+
+            z-index: 3;
+
+            mix-blend-mode: multiply;
+
+            pointer-events: none;
+
+            transform: rotate(10deg);
+        }
+
+        /* MUSIC BUTTON */
+
+        .musicButton {
+            position: fixed;
+
+            bottom: 25px;
+            right: 25px;
+
+            width: 65px;
+            height: 65px;
+
+            padding: 0;
+
+            border: none;
+            border-radius: 50%;
+
+            background: transparent;
+
+            cursor: pointer;
+
+            z-index: 10;
+
+            overflow: hidden;
+
+            transition: .3s;
+        }
+
+        .musicButton img {
+            width: 100%;
+            height: 100%;
+
+            object-fit: cover;
+
+            border-radius: 50%;
+
+            display: block;
+        }
+
+        .musicButton:hover {
+            transform: scale(1.15);
+        }
+
+        /* MUSIC ANIMATION */
+
+        .playing {
+            animation: rotate 3s linear infinite;
+        }
+
+        @keyframes rotate {
+
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+
+        }
+
+        /* BOTTOM TEXT */
+
+        .hint {
+            position: fixed;
+
+            bottom: 25px;
+            left: 50%;
+
+            transform: translateX(-50%);
+
+            font-size: 16px;
+            color: white;
+
+            text-align: center;
+
+            width: 80%;
+        }
+
+        /* MOBILE RESPONSIVE */
+
+        @media (max-width: 480px) {
+
+            .card {
+                width: 260px;
+                height: 360px;
+            }
+
+            .details {
+                padding: 10px;
+            }
+
+            .details p {
+                font-size: 13px;
+                margin: 2px 0;
+            }
+
+            h4 {
+                font-size: 26px;
+            }
+
+            .ribbon-decoration {
+                width: 65px;
+                height: 65px;
+
+                top: 6px;
+                right: 6px;
+            }
+
+            .musicButton {
+                width: 58px;
+                height: 58px;
+
+                bottom: 15px;
+                right: 15px;
+            }
+
+            .hint {
+                bottom: 20px;
+                font-size: 13px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- BIRTHDAY CARD -->
+
+    <div class="card" id="birthdayCard">
+
+        <!-- COVER BOOK -->
+
+        <div class="imgBox">
+
+            <div class="bark"></div>
+
+            <img
+                src="hellokitty/hellokitty.jpg"
+                alt="Hello Kitty Birthday Cover"
+            >
+
+        </div>
+
+
+        <!-- INSIDE BOOK -->
+
+        <div class="details">
+
+            <!-- HELLO KITTY RIBBON -->
+
+            <img
+                src="hellokitty/pita.png"
+                class="ribbon-decoration"
+                alt="Hello Kitty Ribbon"
+            >
+
+            <!-- BIRTHDAY MESSAGE -->
+
+            <h4 class="color1">Happy Birthday</h4>
+
+            <h4 class="color2">To You</h4>
+
+            <p>Happy birthday Sayanggg,</p>
+
+            <p>today ur day,</p>
+
+            <p>i just wanna say thank you very much for</p>
+
+            <p>all the experience</p>
+
+            <p>and interactions we've been through,</p>
+
+            <p>im so glad to know u,</p>
+
+            <p>i hope u'll always have a beautiful day.</p>
+
+            <p>Don't forget about ur health,</p>
+
+            <p>please stay healthy and happy,</p>
+
+            <p>and once again..</p>
+
+            <p>happy birthday to you</p>
+
+            <p class="text-right">- Narr</p>
+
+        </div>
+
+    </div>
+
+
+    <!-- AUDIO PLAYER -->
+
+    <audio id="music" loop>
+
+        <source
+            src="music/what if i call.mp3"
+            type="audio/mpeg"
+        >
+
+    </audio>
+
+
+    <!-- MUSIC BUTTON -->
+
+    <button
+        class="musicButton"
+        id="musicButton"
+        aria-label="Play music"
+        type="button"
+    >
+
+        <img
+            id="musicIcon"
+            src="hellokitty/hellokittysantai.jpg"
+            alt="Music button"
+        >
+
+    </button>
+
+
+    <!-- BOTTOM TEXT -->
+
+    <div class="hint">
+
+        Tap the card to open your birthday surprise ♡
+
+    </div>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        const music = document.getElementById("music");
+
+        const button = document.getElementById("musicButton");
+
+        const musicIcon = document.getElementById("musicIcon");
+
+        const card = document.getElementById("birthdayCard");
+
+
+        // PLAY AND PAUSE MUSIC
+
+        button.addEventListener("click", function(event) {
+
+            event.stopPropagation();
+
+            if (music.paused) {
+
+                music.play().then(() => {
+
+                    // MUSIC ON
+
+                    musicIcon.src =
+                        "hellokitty/hellokittymusic.jpg";
+
+                    button.classList.add("playing");
+
+                    button.setAttribute(
+                        "aria-label",
+                        "Pause music"
+                    );
+
+                }).catch(error => {
+
+                    console.log("Music failed:", error);
+
+                });
+
+            } else {
+
+                // MUSIC OFF
+
+                music.pause();
+
+                musicIcon.src =
+                    "hellokitty/hellokittysantai.jpg";
+
+                button.classList.remove("playing");
+
+                button.setAttribute(
+                    "aria-label",
+                    "Play music"
+                );
+
+            }
+
+        });
+
+
+        // OPEN AND CLOSE CARD
+
+        card.addEventListener("click", function() {
+
+            card.classList.toggle("open");
+
+        });
+
+
+        // INITIAL MUSIC BUTTON IMAGE
+
+        window.addEventListener("DOMContentLoaded", function() {
+
+            musicIcon.src =
+                "hellokitty/hellokittysantai.jpg";
+
+        });
+
+
+        // HANDLE MUSIC ERROR
+
+        music.addEventListener("error", function() {
+
+            console.log("Music file not found!");
+
+        });
+
+    </script>
+
+</body>
+
+</html>
